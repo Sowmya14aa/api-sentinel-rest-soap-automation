@@ -28,7 +28,11 @@
 | `DatabaseReconciliationTests` | 4 | 0 | 0 | 4 (local `DB_ENABLED=false`) |
 | **Total (`automation/`)** | **60** | **56** | **0** | **4** |
 
-> **Full MySQL 8 CI Execution:** All 60 automated tests (including `DatabaseReconciliationTests`) and the 15 SQL integrity queries in `database/validation_queries.sql` execute against a live `mysql:8.0` container inside `.github/workflows/ci.yml`.
+> **Full MySQL 8 CI Execution (Verified):** GitHub Actions run [`52709036666`](https://github.com/Sowmya14aa/api-sentinel-rest-soap-automation/actions/runs/52709036666) passed end-to-end against `mysql:8.0`:
+> - `app/` unit tests: **10 run, 0 failed, 0 errors, 0 skipped**
+> - `database/validation_queries.sql` (15 queries): **Passed**
+> - `automation/` full suite (including `DatabaseReconciliationTests`): **60 run, 0 failed, 0 errors, 0 skipped** (`10.36 s`)
+> - Allure HTML report deployed to GitHub Pages: https://sowmya14aa.github.io/api-sentinel-rest-soap-automation/ (`HTTP 200 OK`)
 
 ## 2. Live SOAP Verification Sample
 `POST /ws` (`getEmployeeDetails` for `employeeId=1`) returned `HTTP 200 OK` with XSD-valid XML:

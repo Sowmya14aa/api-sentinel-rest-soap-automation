@@ -36,14 +36,15 @@ api-sentinel-rest-soap-automation/
 
 ---
 
-## Verified Local Test Results
+## Verified Test Results
 
-| Component | Total | Passed | Failed | Skipped |
-| --- | :---: | :---: | :---: | :---: |
-| `app/` Unit Tests (JUnit 5 + Mockito) | 10 | 10 | 0 | 0 |
-| `automation/` REST, Auth, Security, Contract, Boundary, Negative & SOAP (TestNG) | 60 | 56 | 0 | 4\* |
+| Execution Environment | Component | Total | Passed | Failed | Skipped |
+| --- | --- | :---: | :---: | :---: | :---: |
+| **GitHub Actions CI (`mysql:8.0`)** | `app/` Unit Tests (JUnit 5 + Mockito) | 10 | 10 | 0 | 0 |
+| **GitHub Actions CI (`mysql:8.0`)** | `automation/` Full Suite (REST, Auth, Security, Contract, Boundary, Negative, SOAP & JDBC) | 60 | 60 | 0 | 0 |
+| **Local Demo (`h2` profile)** | `automation/` Suite (`DB_ENABLED=false`) | 60 | 56 | 0 | 4 |
 
-*\*The 4 skipped tests are `DatabaseReconciliationTests` when run locally with `DB_ENABLED=false` (H2 demo mode). All 60 tests and 15 SQL integrity queries run against a live `mysql:8.0` container in GitHub Actions CI.*
+- **CI Run Proof:** [GitHub Actions Run #52709036666](https://github.com/Sowmya14aa/api-sentinel-rest-soap-automation/actions/runs/52709036666) (green end-to-end, including 15 SQL integrity queries + Allure Pages deploy)
 
 ---
 

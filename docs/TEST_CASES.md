@@ -63,7 +63,7 @@ Status values reflect **actual verified execution** (`PASS` = executed and passe
 ## Database Reconciliation — MySQL 8 (TC-35 to TC-38)
 | ID | Scenario | Expected Result | Status |
 | --- | --- | --- | --- |
-| TC-35 | Reconcile API Create/Update/Delete directly in MySQL via JDBC | Exact DB row match, then deleted | SKIPPED (local H2 mode; runs on CI MySQL 8) |
-| TC-36 | Foreign-key orphan check (`LEFT JOIN ... WHERE d.id IS NULL`) | `0` orphan rows | SKIPPED (local H2 mode; runs on CI MySQL 8) |
-| TC-37 | Duplicate email check (`GROUP BY LOWER(email) HAVING COUNT(*) > 1`) | `0` duplicate groups | SKIPPED (local H2 mode; runs on CI MySQL 8) |
-| TC-38 | NULL check on mandatory employee columns | `0` rows with NULL | SKIPPED (local H2 mode; runs on CI MySQL 8) |
+| TC-35 | Reconcile API Create/Update/Delete directly in MySQL via JDBC | Exact DB row match, then deleted | PASS (CI MySQL 8) |
+| TC-36 | Foreign-key orphan check (`LEFT JOIN ... WHERE d.id IS NULL`) | `0` orphan rows | PASS (CI MySQL 8) |
+| TC-37 | Duplicate email check (`GROUP BY LOWER(email) HAVING COUNT(*) > 1`) | `0` duplicate groups | PASS (CI MySQL 8) |
+| TC-38 | NULL check on mandatory employee columns | `0` rows with NULL | PASS (CI MySQL 8) |
