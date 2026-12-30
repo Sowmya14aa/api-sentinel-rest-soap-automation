@@ -1,0 +1,13 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "title": "UserProfileResponse",
+  "type": "object",
+  "required": ["id", "email", "fullName", "role"],
+  "properties": {
+    "id": { "type": "integer", "minimum": 1 },
+    "email": { "type": "string", "format": "email" },
+    "fullName": { "type": "string", "minLength": 1 },
+    "role": { "type": "string", "enum": ["ADMIN", "USER"] }
+  },
+  "additionalProperties": false
+}

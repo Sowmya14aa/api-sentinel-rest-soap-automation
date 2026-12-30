@@ -1,0 +1,36 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "title": "EmployeeResponse",
+  "type": "object",
+  "required": [
+    "id",
+    "firstName",
+    "lastName",
+    "email",
+    "phone",
+    "jobTitle",
+    "salary",
+    "hireDate",
+    "status",
+    "departmentId",
+    "departmentName",
+    "createdAt",
+    "updatedAt"
+  ],
+  "properties": {
+    "id": { "type": "integer", "minimum": 1 },
+    "firstName": { "type": "string", "minLength": 2, "maxLength": 50 },
+    "lastName": { "type": "string", "minLength": 2, "maxLength": 50 },
+    "email": { "type": "string", "format": "email" },
+    "phone": { "type": "string", "pattern": "^\\+?[0-9]{10,15}$" },
+    "jobTitle": { "type": "string", "minLength": 2, "maxLength": 80 },
+    "salary": { "type": "number", "minimum": 0, "exclusiveMinimum": true },
+    "hireDate": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "status": { "type": "string", "enum": ["ACTIVE", "ON_LEAVE", "INACTIVE"] },
+    "departmentId": { "type": "integer", "minimum": 1 },
+    "departmentName": { "type": "string", "minLength": 1 },
+    "createdAt": { "type": "string", "minLength": 1 },
+    "updatedAt": { "type": "string", "minLength": 1 }
+  },
+  "additionalProperties": false
+}

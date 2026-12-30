@@ -1,0 +1,40 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="API Sentinel Full QA Suite" verbose="1" parallel="false">
+    <listeners>
+        <listener class-name="com.apisentinel.automation.listeners.AllureFailureListener"/>
+    </listeners>
+
+    <test name="Auth &amp; Security Tests">
+        <classes>
+            <class name="com.apisentinel.automation.tests.auth.AuthTests"/>
+            <class name="com.apisentinel.automation.tests.security.SecurityTests"/>
+        </classes>
+    </test>
+
+    <test name="Department &amp; Employee REST Tests">
+        <classes>
+            <class name="com.apisentinel.automation.tests.department.DepartmentTests"/>
+            <class name="com.apisentinel.automation.tests.employee.EmployeeCrudTests"/>
+        </classes>
+    </test>
+
+    <test name="Negative, Boundary &amp; JSON Contract Tests">
+        <classes>
+            <class name="com.apisentinel.automation.tests.negative.NegativeTests"/>
+            <class name="com.apisentinel.automation.tests.boundary.BoundaryTests"/>
+            <class name="com.apisentinel.automation.tests.contract.JsonContractTests"/>
+        </classes>
+    </test>
+
+    <test name="SOAP &amp; XML Validation Tests">
+        <classes>
+            <class name="com.apisentinel.automation.tests.soap.SoapEmployeeTests"/>
+        </classes>
+    </test>
+
+    <test name="Database Reconciliation Tests">
+        <classes>
+            <class name="com.apisentinel.automation.tests.db.DatabaseReconciliationTests"/>
+        </classes>
+    </test>
+</suite>

@@ -1,0 +1,126 @@
+name: API Sentinel CI/CD
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build-test-and-report:
+    name: Build, Test (REST + SOAP + Contract + MySQL) & Allure
+    runs-on: ubuntu-latest
+
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_DATABASE: api_sentinel
+          MYSQL_USER: sentinel_user
+          MYSQL_PASSWORD: SentinelPass@2026
+          MYSQL_ROOT_PASSWORD: RootPass@2026
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -usentinel_user -pSentinelPass@2026 --silent"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Build target app and run unit tests
+        working-directory: app
+        run: mvn -B clean verify
+
+      - name: Start Spring Boot REST & SOAP service (MySQL 8)
+        run: |
+          nohup java -jar app/target/api-sentinel-app-1.0.0.jar > app.log 2>&1 &
+          APP_PID=$!
+          echo "APP_PID=$APP_PID" >> $GITHUB_ENV
+          echo "Waiting for API Sentinel health endpoint..."
+          for i in $(seq 1 40); do
+            if curl -sf http://localhost:8080/actuator/health | grep -q '"status":"UP"'; then
+              echo "App is UP!"
+              break
+            fi
+            sleep 2
+          done
+          curl -sf http://localhost:8080/actuator/health
+          curl -sf http://localhost:8080/ws/employees.wsdl | head -n 5
+
+      - name: Run SQL validation queries against MySQL 8
+        run: |
+          mysql -h 127.0.0.1 -P 3306 -u sentinel_user -pSentinelPass@2026 api_sentinel < database/validation_queries.sql > sql_validation_output.txt
+          cat sql_validation_output.txt
+
+      - name: Run independent REST, SOAP, Contract, Security & JDBC automation suite
+        working-directory: automation
+        env:
+          API_BASE_URL: http://localhost:8080
+          SOAP_BASE_URL: http://localhost:8080/ws
+          DB_ENABLED: "true"
+          DB_URL: jdbc:mysql://127.0.0.1:3306/api_sentinel?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+          DB_USERNAME: sentinel_user
+          DB_PASSWORD: SentinelPass@2026
+        run: mvn -B clean test
+
+      - name: Stop target app
+        if: always()
+        run: |
+          if [ -n "${APP_PID:-}" ]; then kill "$APP_PID" || true; fi
+
+      - name: Generate Allure HTML report
+        if: always()
+        working-directory: automation
+        run: mvn -B allure:report
+
+      - name: Upload Allure & Surefire artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: api-sentinel-test-reports
+          path: |
+            automation/target/allure-report
+            automation/target/surefire-reports
+            sql_validation_output.txt
+            app.log
+          retention-days: 14
+
+      - name: Upload GitHub Pages artifact (Allure report)
+        if: always() && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: automation/target/allure-report
+
+  deploy-pages:
+    name: Publish Allure Report to GitHub Pages
+    if: always() && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build-test-and-report
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,15 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "title": "DepartmentResponse",
+  "type": "object",
+  "required": ["id", "code", "name", "employeeCount", "createdAt"],
+  "properties": {
+    "id": { "type": "integer", "minimum": 1 },
+    "code": { "type": "string", "minLength": 2, "maxLength": 20 },
+    "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+    "location": { "type": ["string", "null"] },
+    "employeeCount": { "type": "integer", "minimum": 0 },
+    "createdAt": { "type": "string", "minLength": 1 }
+  },
+  "additionalProperties": false
+}

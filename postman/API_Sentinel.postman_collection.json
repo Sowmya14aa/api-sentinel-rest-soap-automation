@@ -1,0 +1,360 @@
+{
+  "info": {
+    "name": "API Sentinel — REST & SOAP Collection",
+    "_postman_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+    "description": "Covers Auth (JWT/RBAC), Departments, Employees CRUD/Search/Pagination, Negative validation cases, and genuine Spring-WS SOAP XML operations.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Auth",
+      "item": [
+        {
+          "name": "Login as ADMIN",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.environment.set('adminToken', body.token);",
+                  "pm.test('Role is ADMIN', () => pm.expect(body.user.role).to.eql('ADMIN'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{adminEmail}}\",\n  \"password\": \"{{adminPassword}}\"\n}"
+            },
+            "url": "{{baseUrl}}/api/auth/login"
+          }
+        },
+        {
+          "name": "Login as USER",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.environment.set('userToken', body.token);",
+                  "pm.test('Role is USER', () => pm.expect(body.user.role).to.eql('USER'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{userEmail}}\",\n  \"password\": \"{{userPassword}}\"\n}"
+            },
+            "url": "{{baseUrl}}/api/auth/login"
+          }
+        },
+        {
+          "name": "Get Current User (/me)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('Status is 200', () => pm.response.to.have.status(200));"]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/api/auth/me"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Departments",
+      "item": [
+        {
+          "name": "List All Departments",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/api/departments"
+          }
+        },
+        {
+          "name": "Get Department By ID",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/api/departments/{{departmentId}}"
+          }
+        },
+        {
+          "name": "Get Employees By Department",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/api/departments/{{departmentId}}/employees"
+          }
+        },
+        {
+          "name": "Create Department (ADMIN)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"OPS\",\n  \"name\": \"Operations\",\n  \"location\": \"Pune\"\n}"
+            },
+            "url": "{{baseUrl}}/api/departments"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Employees CRUD & Search",
+      "item": [
+        {
+          "name": "Create Employee (ADMIN)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 201', () => pm.response.to.have.status(201));",
+                  "pm.environment.set('createdEmployeeId', pm.response.json().id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Neha\",\n  \"lastName\": \"Kapoor\",\n  \"email\": \"neha.kapoor.demo@apisentinel.local\",\n  \"phone\": \"+919876543999\",\n  \"jobTitle\": \"QA Automation Engineer\",\n  \"salary\": 850000.00,\n  \"hireDate\": \"2025-02-01\",\n  \"status\": \"ACTIVE\",\n  \"departmentId\": 1\n}"
+            },
+            "url": "{{baseUrl}}/api/employees"
+          }
+        },
+        {
+          "name": "List Employees (Pagination + Sort + Filter)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/api/employees?page=0&size=5&sortBy=salary&sortDir=desc&status=ACTIVE"
+          }
+        },
+        {
+          "name": "Get Created Employee By ID",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/api/employees/{{createdEmployeeId}}"
+          }
+        },
+        {
+          "name": "Update Created Employee (ADMIN)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Neha\",\n  \"lastName\": \"Kapoor\",\n  \"email\": \"neha.kapoor.demo@apisentinel.local\",\n  \"phone\": \"+919876543999\",\n  \"jobTitle\": \"Senior SDET\",\n  \"salary\": 1150000.00,\n  \"hireDate\": \"2025-02-01\",\n  \"status\": \"ON_LEAVE\",\n  \"departmentId\": 2\n}"
+            },
+            "url": "{{baseUrl}}/api/employees/{{createdEmployeeId}}"
+          }
+        },
+        {
+          "name": "Delete Created Employee (ADMIN)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('Status is 204', () => pm.response.to.have.status(204));"]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/api/employees/{{createdEmployeeId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Negative & Security Cases",
+      "item": [
+        {
+          "name": "Missing JWT Returns 401",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/employees"
+          }
+        },
+        {
+          "name": "USER Role Create Employee Returns 403",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{userToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Blocked\",\n  \"lastName\": \"User\",\n  \"email\": \"blocked@apisentinel.local\",\n  \"phone\": \"+919876500099\",\n  \"jobTitle\": \"QA\",\n  \"salary\": 500000.00,\n  \"hireDate\": \"2025-01-01\",\n  \"departmentId\": 1\n}"
+            },
+            "url": "{{baseUrl}}/api/employees"
+          }
+        },
+        {
+          "name": "Duplicate Email Returns 409",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Dup\",\n  \"lastName\": \"Test\",\n  \"email\": \"aarav.sharma@apisentinel.local\",\n  \"phone\": \"+919876500098\",\n  \"jobTitle\": \"QA\",\n  \"salary\": 500000.00,\n  \"hireDate\": \"2025-01-01\",\n  \"departmentId\": 1\n}"
+            },
+            "url": "{{baseUrl}}/api/employees"
+          }
+        },
+        {
+          "name": "Non-Existent Employee Returns 404",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/api/employees/999999"
+          }
+        },
+        {
+          "name": "Negative Salary Returns 400",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Bad\",\n  \"lastName\": \"Salary\",\n  \"email\": \"badsalary@apisentinel.local\",\n  \"phone\": \"+919876500097\",\n  \"jobTitle\": \"QA\",\n  \"salary\": -100,\n  \"hireDate\": \"2025-01-01\",\n  \"departmentId\": 1\n}"
+            },
+            "url": "{{baseUrl}}/api/employees"
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. SOAP Web Service (Spring-WS)",
+      "item": [
+        {
+          "name": "Get WSDL Contract",
+          "request": {
+            "method": "GET",
+            "url": "{{soapUrl}}/employees.wsdl"
+          }
+        },
+        {
+          "name": "SOAP: getEmployeeDetails",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "text/xml; charset=utf-8" },
+              { "key": "SOAPAction", "value": "" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:emp=\"http://apisentinel.com/ws/employees\">\n  <soapenv:Header/>\n  <soapenv:Body>\n    <emp:getEmployeeDetailsRequest>\n      <emp:employeeId>1</emp:employeeId>\n    </emp:getEmployeeDetailsRequest>\n  </soapenv:Body>\n</soapenv:Envelope>"
+            },
+            "url": "{{soapUrl}}"
+          }
+        },
+        {
+          "name": "SOAP: verifyEmployee",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "text/xml; charset=utf-8" },
+              { "key": "SOAPAction", "value": "" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:emp=\"http://apisentinel.com/ws/employees\">\n  <soapenv:Header/>\n  <soapenv:Body>\n    <emp:verifyEmployeeRequest>\n      <emp:email>aarav.sharma@apisentinel.local</emp:email>\n    </emp:verifyEmployeeRequest>\n  </soapenv:Body>\n</soapenv:Envelope>"
+            },
+            "url": "{{soapUrl}}"
+          }
+        },
+        {
+          "name": "SOAP: getDepartmentDetails",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "text/xml; charset=utf-8" },
+              { "key": "SOAPAction", "value": "" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:emp=\"http://apisentinel.com/ws/employees\">\n  <soapenv:Header/>\n  <soapenv:Body>\n    <emp:getDepartmentDetailsRequest>\n      <emp:departmentId>1</emp:departmentId>\n    </emp:getDepartmentDetailsRequest>\n  </soapenv:Body>\n</soapenv:Envelope>"
+            },
+            "url": "{{soapUrl}}"
+          }
+        },
+        {
+          "name": "SOAP: getEmployeesByDepartment",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "text/xml; charset=utf-8" },
+              { "key": "SOAPAction", "value": "" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:emp=\"http://apisentinel.com/ws/employees\">\n  <soapenv:Header/>\n  <soapenv:Body>\n    <emp:getEmployeesByDepartmentRequest>\n      <emp:departmentId>1</emp:departmentId>\n    </emp:getEmployeesByDepartmentRequest>\n  </soapenv:Body>\n</soapenv:Envelope>"
+            },
+            "url": "{{soapUrl}}"
+          }
+        },
+        {
+          "name": "SOAP Fault: Invalid Employee ID",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "text/xml; charset=utf-8" },
+              { "key": "SOAPAction", "value": "" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:emp=\"http://apisentinel.com/ws/employees\">\n  <soapenv:Header/>\n  <soapenv:Body>\n    <emp:getEmployeeDetailsRequest>\n      <emp:employeeId>999999</emp:employeeId>\n    </emp:getEmployeeDetailsRequest>\n  </soapenv:Body>\n</soapenv:Envelope>"
+            },
+            "url": "{{soapUrl}}"
+          }
+        }
+      ]
+    }
+  ]
+}

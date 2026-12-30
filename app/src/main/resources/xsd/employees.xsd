@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:tns="http://apisentinel.com/ws/employees"
+           targetNamespace="http://apisentinel.com/ws/employees"
+           elementFormDefault="qualified">
+
+    <!-- Shared Types -->
+    <xs:complexType name="departmentType">
+        <xs:sequence>
+            <xs:element name="id" type="xs:long"/>
+            <xs:element name="code" type="xs:string"/>
+            <xs:element name="name" type="xs:string"/>
+            <xs:element name="location" type="xs:string" minOccurs="0"/>
+            <xs:element name="employeeCount" type="xs:int"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="employeeType">
+        <xs:sequence>
+            <xs:element name="id" type="xs:long"/>
+            <xs:element name="firstName" type="xs:string"/>
+            <xs:element name="lastName" type="xs:string"/>
+            <xs:element name="email" type="xs:string"/>
+            <xs:element name="phone" type="xs:string"/>
+            <xs:element name="jobTitle" type="xs:string"/>
+            <xs:element name="salary" type="xs:decimal"/>
+            <xs:element name="hireDate" type="xs:string"/>
+            <xs:element name="status" type="xs:string"/>
+            <xs:element name="departmentId" type="xs:long"/>
+            <xs:element name="departmentName" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- 1. getEmployeeDetails -->
+    <xs:element name="getEmployeeDetailsRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="employeeId" type="xs:positiveInteger"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="getEmployeeDetailsResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="employee" type="tns:employeeType"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- 2. verifyEmployee -->
+    <xs:element name="verifyEmployeeRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="email" type="xs:string"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="verifyEmployeeResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="exists" type="xs:boolean"/>
+                <xs:element name="active" type="xs:boolean"/>
+                <xs:element name="employeeId" type="xs:long" minOccurs="0"/>
+                <xs:element name="fullName" type="xs:string" minOccurs="0"/>
+                <xs:element name="status" type="xs:string" minOccurs="0"/>
+                <xs:element name="departmentName" type="xs:string" minOccurs="0"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- 3. getDepartmentDetails -->
+    <xs:element name="getDepartmentDetailsRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="departmentId" type="xs:positiveInteger"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="getDepartmentDetailsResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="department" type="tns:departmentType"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- 4. getEmployeesByDepartment -->
+    <xs:element name="getEmployeesByDepartmentRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="departmentId" type="xs:positiveInteger"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="getEmployeesByDepartmentResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="departmentId" type="xs:long"/>
+                <xs:element name="departmentName" type="xs:string"/>
+                <xs:element name="totalCount" type="xs:int"/>
+                <xs:element name="employees" type="tns:employeeType" minOccurs="0" maxOccurs="unbounded"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+</xs:schema>

@@ -1,0 +1,32 @@
+[
+  {
+    "caseName": "firstName_too_short",
+    "field": "firstName",
+    "value": "A"
+  },
+  {
+    "caseName": "firstName_too_long",
+    "field": "firstName",
+    "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+  },
+  {
+    "caseName": "lastName_blank",
+    "field": "lastName",
+    "value": "   "
+  },
+  {
+    "caseName": "phone_too_short",
+    "field": "phone",
+    "value": "12345"
+  },
+  {
+    "caseName": "phone_letters",
+    "field": "phone",
+    "value": "abcdefghij"
+  },
+  {
+    "caseName": "jobTitle_too_short",
+    "field": "jobTitle",
+    "value": "X"
+  }
+]

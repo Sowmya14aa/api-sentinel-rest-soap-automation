@@ -1,0 +1,9 @@
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
+                  xmlns:emp="http://apisentinel.com/ws/employees">
+    <soapenv:Header/>
+    <soapenv:Body>
+        <emp:getDepartmentDetailsRequest>
+            <emp:departmentId>${departmentId}</emp:departmentId>
+        </emp:getDepartmentDetailsRequest>
+    </soapenv:Body>
+</soapenv:Envelope>

@@ -1,0 +1,38 @@
+# Maven build outputs
+target/
+!.mvn/wrapper/maven-wrapper.jar
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+
+# Test & Allure outputs
+.allure/
+allure-results/
+allure-report/
+test-output/
+surefire-reports/
+
+# Environment & secrets
+.env
+*.local.properties
+
+# Logs & temp files
+*.log
+*.tmp
+*.h2.db
+*.mv.db
+*.trace.db
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+
+# OS files
+.DS_Store
+Thumbs.db

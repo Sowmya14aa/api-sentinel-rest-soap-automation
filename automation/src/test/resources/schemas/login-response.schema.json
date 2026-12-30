@@ -1,0 +1,13 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "title": "LoginResponse",
+  "type": "object",
+  "required": ["token", "tokenType", "expiresInMs", "user"],
+  "properties": {
+    "token": { "type": "string", "minLength": 20 },
+    "tokenType": { "type": "string", "enum": ["Bearer"] },
+    "expiresInMs": { "type": "integer", "minimum": 1 },
+    "user": { "$ref": "user-profile.schema.json" }
+  },
+  "additionalProperties": false
+}
