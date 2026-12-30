@@ -2,13 +2,11 @@
 
 [![API Sentinel CI/CD](https://github.com/Sowmya14aa/api-sentinel-rest-soap-automation/actions/workflows/ci.yml/badge.svg)](https://github.com/Sowmya14aa/api-sentinel-rest-soap-automation/actions/workflows/ci.yml)
 
-**API Sentinel** is a complete, portfolio-grade **Java API Automation & Contract Testing** project built to test **both a REST API and a genuine Spring-WS SOAP web service** backed by **MySQL 8**.
+**API Sentinel** is an end-to-end **Java API Automation & Contract Testing** platform that validates **both a REST API and a genuine Spring-WS SOAP web service** backed by **MySQL 8**.
 
-It uses **two completely independent Maven modules**:
+It is structured as **two completely independent Maven modules**:
 1. **`app/`** — A Spring Boot 3.4 target backend exposing JWT-secured REST endpoints (`/api/**`) with Swagger/OpenAPI 3.1 **and** a real WSDL/XSD-validated SOAP service (`/ws/**`).
 2. **`automation/`** — A black-box Java QA automation framework with **zero compile-time dependency** on `app/`. It validates REST, SOAP, JSON/XML contracts, security/RBAC, boundaries, negative paths, and MySQL 8 database state strictly over the network (`HTTP`, `SOAP/XML`, `JDBC`).
-
-Designed specifically to be **clean, real, and easy for a 2026 CS fresher to explain in QA / SDET / Automation Engineer interviews**.
 
 ---
 
@@ -27,7 +25,7 @@ Designed specifically to be **clean, real, and easy for a 2026 CS fresher to exp
 
 ## Problems This Project Solves
 
-Most fresher API testing repos only hit a public dummy site (like ReqRes) with 4–5 happy-path GET calls. That leaves gaps interviewers immediately notice. **API Sentinel solves those real QA engineering challenges:**
+Most API test suites only exercise happy-path GET requests against static demo endpoints. **API Sentinel addresses the core engineering gaps found in real backend QA pipelines:**
 
 1. **No genuine SOAP practice:** Many enterprise teams (banking, healthcare, insurance, ERP) still maintain SOAP services alongside REST. Instead of faking SOAP with JSON, API Sentinel runs **Spring-WS** with a real auto-generated **WSDL 1.1**, **XSD request/response validation**, XPath assertions, and structured **SOAP Fault** checks.
 2. **Tightly coupled tests:** Putting tests inside the backend repo blurs unit testing and black-box QA. Here, `automation/` has **zero Maven dependency** on `app/` — it runs against local, Docker, CI, or cloud URLs (like Render) using environment overrides.
@@ -73,7 +71,7 @@ Most fresher API testing repos only hit a public dummy site (like ReqRes) with 4
 - **Docker:** Multi-stage `app/Dockerfile` (`eclipse-temurin:21`) + `docker-compose.yml` (`mysql:8.0` + `app` with healthchecks).
 - **Render Blueprint:** `render.yaml` for free-tier Docker deployment of `app/` (`h2` profile).
 - **GitHub Actions (`.github/workflows/ci.yml`):** Builds `app/` + unit tests → starts `mysql:8.0` service + `app/` → runs 15 SQL queries → runs all 60 REST/SOAP/Contract/Security/JDBC tests → generates Allure HTML report → uploads artifacts & publishes Allure to GitHub Pages.
-- **8 Portfolio Docs:** Architecture, API/SOAP Spec, Test Plan & RTM, 38 Manual Test Cases, Real Bug Reports, Test Summary Report, Interview Prep (2-min pitch, 3 resume bullets, 15 Q&As), and this README.
+- **Documentation:** Architecture, API/SOAP Spec, Test Plan & RTM, 38 Manual Test Cases, Real Bug Reports, Test Summary Report, Interview Prep, and this README.
 
 ---
 
