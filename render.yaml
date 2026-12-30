@@ -1,7 +1,4 @@
-# Render Blueprint for API Sentinel Target Service (REST + SOAP)
-# Deploys app/ using Docker with the zero-setup H2 MySQL-mode demo profile
-# so you can showcase live Swagger UI (/swagger-ui.html) and WSDL (/ws/employees.wsdl)
-# without provisioning a separate paid MySQL instance.
+# Render Blueprint for api-sentinel-service (REST + SOAP, h2 profile)
 
 services:
   - type: web

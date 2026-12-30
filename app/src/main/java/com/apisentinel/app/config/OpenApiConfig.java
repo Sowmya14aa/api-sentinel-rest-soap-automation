@@ -22,7 +22,7 @@ public class OpenApiConfig {
                         .description("""
                                 Target Spring Boot 3 REST API for the API Sentinel QA Automation Framework.
                                 Authenticate via `POST /api/auth/login` and click **Authorize** to paste your Bearer JWT.
-                                A companion genuine SOAP service (WSDL + XSD validation) is available at `/ws/employees.wsdl`.
+                                A companion SOAP service (WSDL + XSD validation) is available at `/ws/employees.wsdl`.
                                 """)
                         .contact(new Contact().name("API Sentinel QA").url("https://github.com/Sowmya14aa/api-sentinel-rest-soap-automation")))
                 .addSecurityItem(new SecurityRequirement().addList(schemeName))

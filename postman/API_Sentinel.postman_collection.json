@@ -2,7 +2,7 @@
   "info": {
     "name": "API Sentinel — REST & SOAP Collection",
     "_postman_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
-    "description": "Covers Auth (JWT/RBAC), Departments, Employees CRUD/Search/Pagination, Negative validation cases, and genuine Spring-WS SOAP XML operations.",
+    "description": "Covers Auth (JWT/RBAC), Departments, Employees CRUD/Search/Pagination, negative validation cases, and Spring-WS SOAP XML operations.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [

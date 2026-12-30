@@ -1,7 +1,7 @@
 # Interview Preparation Guide — API Sentinel
 
 ## 1. Two-Minute Project Pitch
-> "I built **API Sentinel**, an independent Java API automation framework that tests both a **REST API** and a **genuine Spring-WS SOAP service** backed by **MySQL 8**. I designed it as two decoupled Maven modules: `app/` is a Spring Boot 3 service exposing JWT-secured REST endpoints documented with OpenAPI 3/Swagger, plus a real WSDL/XSD-validated SOAP service with four XML operations. `automation/` has zero compile dependency on `app/` — it communicates strictly over HTTP/JSON, SOAP/XML, and JDBC, just like a real QA team. It runs REST Assured + TestNG suites across functional CRUD, boundary value analysis, negative error handling, RBAC security, JSON Schema contracts, SOAP XSD/Fault validation, and live database reconciliation, with Allure attaching redacted requests and responses automatically on failure. Everything runs end-to-end in GitHub Actions against a MySQL 8 service container and publishes the live Allure report to GitHub Pages."
+> "I built **API Sentinel**, an independent Java API automation framework that tests both a **REST API** and a **Spring-WS SOAP service** backed by **MySQL 8**. It has two decoupled Maven modules: `app/` is a Spring Boot 3 service exposing JWT-secured REST endpoints with Swagger UI, plus a WSDL/XSD-validated SOAP service with four XML operations. `automation/` has zero compile dependency on `app/` and communicates over HTTP/JSON, SOAP/XML, and JDBC. It runs REST Assured + TestNG suites across CRUD, boundary values, negative error handling, RBAC security, JSON Schema contracts, SOAP XSD/Fault validation, and database reconciliation, with Allure attaching redacted requests and responses on failure. The full suite runs in GitHub Actions against MySQL 8 and publishes the Allure report to GitHub Pages."
 
 ## 2. Three Resume Bullet Points
 - **Engineered a decoupled Java API & SOAP QA framework** (`REST Assured`, `TestNG`, `Maven`) verifying a Spring Boot 3 service across REST CRUD, JWT/RBAC security, JSON Schema contracts, XSD-validated Spring-WS SOAP operations, and MySQL 8 JDBC reconciliation.
@@ -12,7 +12,7 @@
 
 1. **Why keep `automation/` completely separate from `app/`?**
    Zero compile dependency proves black-box testing over real network protocols (HTTP/JSON, SOAP/XML, JDBC), mirrors enterprise QA repositories, and allows tests to run against staging/Docker URLs via environment overrides.
-2. **What makes your SOAP service "genuine" instead of REST pretending to be SOAP?**
+2. **What makes this a real SOAP service instead of REST pretending to be SOAP?**
    It uses Spring-WS `MessageDispatcherServlet`, auto-generates a real WSDL 1.1 contract at `/ws/employees.wsdl` from `employees.xsd`, enforces request/response schema validation with `PayloadValidatingInterceptor`, and returns standard `SOAP-ENV:Fault` XML envelopes.
 3. **REST vs SOAP — when would you test each differently?**
    REST uses HTTP verbs, status codes (`200/201/204/400/401/403/404/409`), and JSON Schemas. SOAP uses `POST` XML envelopes, namespace/XPath assertions, WSDL contracts, XSD validation, and `<SOAP-ENV:Fault>` elements (often over HTTP `500` or `400`).
