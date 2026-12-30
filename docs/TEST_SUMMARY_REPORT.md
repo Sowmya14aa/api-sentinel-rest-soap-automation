@@ -58,4 +58,4 @@
 ## 4. Known Limitations
 - Local verification used the `h2` MySQL-mode profile because Docker/MySQL credentials were not configured locally; full MySQL 8 JDBC verification is executed by GitHub Actions CI.
 - SOAP endpoints intentionally omit WS-Security headers to keep the demo focused on WSDL/XSD/Fault validation.
-- No live cloud hosting (Railway/Render) is deployed in this repository; users can run the service locally in one command via Maven (`h2` profile) or Docker Compose (`mysql:8.0`).
+- **Live Cloud Demo (Render Free Tier, `h2` profile):** Verified `HTTP 200 OK` on `/actuator/health`, `/swagger-ui.html`, `/ws/employees.wsdl`, and live `POST /ws` (`getEmployeeDetails`) at `https://api-sentinel-service.onrender.com`. Free tier spins down on idle (~50s cold start) and resets H2 data on container restart.

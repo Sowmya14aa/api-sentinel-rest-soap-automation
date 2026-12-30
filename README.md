@@ -16,10 +16,12 @@ It is structured as **two completely independent Maven modules**:
 | --- | --- |
 | **GitHub Repository** | [github.com/Sowmya14aa/api-sentinel-rest-soap-automation](https://github.com/Sowmya14aa/api-sentinel-rest-soap-automation) |
 | **Live Allure Test Report (GitHub Pages)** | [sowmya14aa.github.io/api-sentinel-rest-soap-automation](https://sowmya14aa.github.io/api-sentinel-rest-soap-automation/) |
-| **Latest Verified CI/CD Run (MySQL 8)** | [GitHub Actions Run #52709036666](https://github.com/Sowmya14aa/api-sentinel-rest-soap-automation/actions/runs/52709036666) — `10/10` unit + `60/60` automated tests passing |
-| **Render Live API Deployment (Swagger + WSDL)** | **Ready to deploy** via included [render.yaml](render.yaml) *(no fake URL listed — add your live Render URL here after authorizing Render in your account; see [Deploy to Render](#deploy-to-render-free-tier) below)* |
-| **Local Swagger UI** *(when running `app/`)* | `http://localhost:8080/swagger-ui.html` |
-| **Local SOAP WSDL** *(when running `app/`)* | `http://localhost:8080/ws/employees.wsdl` |
+| **Live Swagger UI (Render — OpenAPI 3.1)** | [api-sentinel-service.onrender.com/swagger-ui.html](https://api-sentinel-service.onrender.com/swagger-ui.html) |
+| **Live SOAP WSDL 1.1 (Render — Spring-WS)** | [api-sentinel-service.onrender.com/ws/employees.wsdl](https://api-sentinel-service.onrender.com/ws/employees.wsdl) |
+| **Live Health Check (Render)** | [api-sentinel-service.onrender.com/actuator/health](https://api-sentinel-service.onrender.com/actuator/health) |
+| **Latest Verified CI/CD Run (MySQL 8)** | [GitHub Actions Run #52711263728](https://github.com/Sowmya14aa/api-sentinel-rest-soap-automation/actions/runs/52711263728) — `10/10` unit + `60/60` automated tests passing |
+
+> **Note:** Render's Free tier spins down after inactivity, so the first request after idle time may take ~50 seconds to wake up. The hosted API uses the `h2` MySQL-mode demo profile (resets on container restart).
 
 ---
 
@@ -207,14 +209,13 @@ This repository ships with a ready-to-use **[render.yaml](render.yaml)** bluepri
    ```bash
    cd automation
    mvn clean test \
-     -DAPI_BASE_URL=https://<your-service>.onrender.com \
+     -DAPI_BASE_URL=https://api-sentinel-service.onrender.com \
      -DDEMO_ADMIN_PASSWORD=<your-admin-password> \
      -DDEMO_USER_PASSWORD=<your-user-password> \
      -DDB_ENABLED=false
    ```
-8. Once live, replace the Render row in the **Live Links** table at the top of this README with your actual Render URL!
 
-> **Note on Render Free Tier:** Free services spin down after inactivity, so the very first request after idle time may take ~30–60 seconds to wake up. Also remember H2 resets on container restart (use a managed MySQL instance if you need persistent cloud data).
+> **Note on Render Free Tier:** Free services spin down after inactivity, so the very first request after idle time may take ~50 seconds to wake up. Also remember H2 resets on container restart (use a managed MySQL instance if you need persistent cloud data).
 
 ---
 
