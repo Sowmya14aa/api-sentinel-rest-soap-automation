@@ -1,0 +1,30 @@
+# Render Blueprint for API Sentinel Target Service (REST + SOAP)
+# Deploys app/ using Docker with the zero-setup H2 MySQL-mode demo profile
+# so you can showcase live Swagger UI (/swagger-ui.html) and WSDL (/ws/employees.wsdl)
+# without provisioning a separate paid MySQL instance.
+
+services:
+  - type: web
+    name: api-sentinel-service
+    runtime: docker
+    plan: free
+    region: singapore
+    rootDir: app
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /actuator/health
+    autoDeploy: true
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: h2
+      - key: SEED_ENABLED
+        value: "true"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DEMO_ADMIN_EMAIL
+        value: admin@apisentinel.local
+      - key: DEMO_ADMIN_PASSWORD
+        sync: false
+      - key: DEMO_USER_EMAIL
+        value: user@apisentinel.local
+      - key: DEMO_USER_PASSWORD
+        sync: false
